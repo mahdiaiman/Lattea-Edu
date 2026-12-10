@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>MIND-EDU: Latihan Siswa</title>
+<meta name="claude:search" content="Halaman siswa MIND-EDU berbahasa Indonesia. Siswa mengerjakan pre-test eksponen atau logaritma, memilih cara mengerjakan, mendapat diagnosis miskonsepsi, berlatih soal terarah, lalu mengerjakan post-test. Urutan pilihan jawaban diacak. Siswa menyalin kode hasil untuk dikirim ke guru.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f8fb;--fg:#14233a;--mut:#5b6b82;--card:#fff;--line:#d5deea;--acc:#1f4fd8;--hi:#ffe27a;--ok:#12805c;--bad:#b3261e;--grid:#e6edf5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2b;--fg:#e6edf8;--mut:#9fb0c8;--card:#17253b;--line:#2b3d58;--acc:#7aa2ff;--hi:#6b5b12;--ok:#4cc9a0;--bad:#ff8a80;--grid:#16243a}}
+:root[data-theme="dark"]{--bg:#0f1a2b;--fg:#e6edf8;--mut:#9fb0c8;--card:#17253b;--line:#2b3d58;--acc:#7aa2ff;--hi:#6b5b12;--ok:#4cc9a0;--bad:#ff8a80;--grid:#16243a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.w{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font:700 30px/1.1 Rockwell,"Roboto Slab",Georgia,serif;margin:0;letter-spacing:-.5px}
+h1 span{background:linear-gradient(transparent 55%,var(--hi) 55%)}
+.sub{color:var(--mut);font-size:14px}
+h2{font:700 22px/1.25 Rockwell,"Roboto Slab",Georgia,serif;margin:8px 0 14px}
+h3{font-size:15px;margin:18px 0 8px}
+nav{display:flex;gap:6px;margin:10px 0 16px;border-bottom:2px solid var(--line)}
+.tab{background:none;border:0;color:var(--mut);font:600 15px inherit;padding:9px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab.on{color:var(--fg);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:14px}
+.muted{color:var(--mut);font-size:14px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opt{background:var(--bg);color:var(--fg);border:2px solid var(--line);border-radius:8px;padding:12px;text-align:left;font-weight:600}
+.opt.sel{border-color:var(--acc);background:var(--hi)}
+.opt.good{border-color:var(--ok)}.opt.badc{border-color:var(--bad)}
+.go{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:700;margin-top:16px}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:none;color:var(--acc);border:2px solid var(--acc);border-radius:8px;padding:8px 14px;font-weight:600;margin:4px 6px 0 0}
+input[type=text]{width:100%;max-width:320px;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+textarea{width:100%;height:150px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;font:12px monospace;padding:8px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--hi);color:var(--fg)}
+.chip.ok{background:var(--ok);color:#fff}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi b{display:block;font:700 28px/1.1 Rockwell,Georgia,serif}
+.kpi small{color:var(--mut)}
+.hb{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.hb .l{width:230px;flex:none}.hb .t{flex:1;background:var(--line);height:18px;border-radius:4px}.hb .t i{display:block;height:100%;background:var(--acc);border-radius:4px}
+@media(max-width:560px){.hb .l{width:120px}.hb{font-size:13px}}
+.stars button{background:var(--bg);color:var(--fg);border:2px solid var(--line);border-radius:8px;width:46px;height:46px;font-weight:700;margin-right:6px}
+summary{cursor:pointer}details.card textarea{margin:6px 0}</style></head><body><div class="w">
+<header><h1><span>MIND</span>-EDU</h1><span class="sub">Menemukan mengapa jawaban matematika salah, bukan sekadar bahwa jawabannya salah.</span></header>
+<main id="v"></main></div>
+<script>
+let L={},TYPE={},CONC=[],SETS={A:[],B:[]},PR={};
+const P=(q,o,a,why)=>({q,o,a,why});
+const BANKS={};
+BANKS.exp={name:'Eksponen',
+L:{ok:'Memahami konsepnya',MULX:'Mengalikan pangkat padahal seharusnya menjumlahkan (basis sama)',DIVX:'Membagi atau menjumlahkan pangkat padahal seharusnya mengurangkan (basis sama)',POWP:'Menjumlahkan pangkat pada pangkat dari pangkat',NEG:'Menganggap pangkat negatif membuat hasil negatif',NFLP:'Tidak membalik saat memindahkan atau mengubah pangkat negatif (a⁻ⁿ dianggap aⁿ)',ZERO:'Mengira bilangan berpangkat 0 sama dengan 0',DIST:'Mengkuadratkan tiap suku pada penjumlahan, (a+b)² = a²+b²',PRD:'Memangkatkan hanya sebagian bentuk (koefisien atau salah satu variabel tidak ikut dipangkatkan)',RAD:'Salah mengubah akar atau pangkat pecahan (misalnya a^(m/n) dianggap a × m/n)',BASD:'Menyamakan atau menjumlahkan pangkat padahal basisnya berbeda',MIS:'Menjawab pertanyaan yang berbeda dari yang ditanyakan',CALC:'Salah hitung (konsepnya benar)',GUESS:'Jawaban benar, tetapi tidak yakin caranya'},
+TYPE:{MULX:'Prosedural',DIVX:'Prosedural',POWP:'Prosedural',NEG:'Konseptual',NFLP:'Konseptual',ZERO:'Konseptual',DIST:'Prosedural',PRD:'Prosedural',RAD:'Konseptual',BASD:'Konseptual',MIS:'Interpretasi',CALC:'Perhitungan'},
+CONC:['MULX','DIVX','POWP','NEG','NFLP','ZERO','DIST','PRD','RAD','BASD'],
+SETS:{A:[
+{q:'Bentuk sederhana dari ((8m³n⁻²k) / (24m⁻¹n³k⁴))⁻¹ adalah ...',o:[['3n⁵k³ / m⁴','ok'],['m⁴ / (3n⁵k³)','NFLP'],['3 / (m²nk⁵)','DIVX'],['n⁵k³ / (3m⁴)','PRD'],['3n⁵k³ / m²','CALC']],m:[['Sederhanakan isi kurung: (1/3)m⁴n⁻⁵k⁻³, lalu balikkan pecahan karena pangkat −1','ok'],['Sederhanakan isi kurung saja, pangkat −1 di luar tidak dipakai','NFLP'],['Saat membagi, pangkat dijumlahkan: m³ ÷ m⁻¹ = m²','DIVX'],['Pangkat −1 hanya membalik variabel, koefisien tetap 1/3','PRD'],['Saya tidak yakin','unsure']]},
+{q:'Bentuk sederhana dari 1/5 × √(25√625) adalah ...',o:[['5','ok'],['125','RAD'],['6','RAD'],['5/2','RAD'],['25','CALC']],m:[['√625 = 25, sehingga √(25 × 25) = 25, lalu dikali 1/5 = 5','ok'],['Setelah √625 = 25, hasil 25 × 25 = 625 dikali 1/5 tanpa akar luar','RAD'],['Akar dari hasil kali dianggap jumlah akar: √25 + √625','RAD'],['Akar berarti dibagi 2','RAD'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari (2⁵ × 4³) / 8² adalah ...',o:[['32','ok'],['8⁶','BASD'],['2²⁴','MULX'],['2^(11/6)','DIVX'],['16','CALC']],m:[['Samakan basis 2: 2⁵ × 2⁶ = 2¹¹, 8² = 2⁶, hasilnya 2⁵','ok'],['Basis 2, 4 dan 8 digabung: (2 × 4)^(5+3) = 8⁸','BASD'],['Basis sama, pangkat dikalikan: 2^(5 × 6)','MULX'],['Saat membagi, pangkat dibagi: 2^(11 ÷ 6)','DIVX'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari (5⁻²)⁻¹ ÷ 5³ adalah ...',o:[['1/5','ok'],['1/5⁶','POWP'],['−1/5','NEG'],['5^(2/3)','DIVX'],['5','CALC']],m:[['(5⁻²)⁻¹ = 5², lalu 5² ÷ 5³ = 5⁻¹','ok'],['Pangkat pada pangkat dijumlahkan: (−2) + (−1) = −3','POWP'],['Hasil dibuat negatif karena ada pangkat negatif','NEG'],['Saat membagi, pangkat dibagi: 5^(2 ÷ 3)','DIVX'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari 2⁰ + 3⁰ × 4⁻¹ + (1/2)⁻² adalah ...',o:[['21/4','ok'],['4','ZERO'],['1','NEG'],['3/2','NFLP'],['5','CALC']],m:[['2⁰ = 1, 3⁰ = 1, 4⁻¹ = 1/4 dan (1/2)⁻² = 4','ok'],['Bilangan berpangkat 0 sama dengan 0','ZERO'],['Pangkat negatif membuat hasil negatif: 4⁻¹ = −4','NEG'],['(1/2)⁻² = (1/2)² = 1/4','NFLP'],['Saya tidak yakin','unsure']]},
+{q:'Jika x + 1/x = 3, maka x² + 1/x² = ...',o:[['7','ok'],['9','DIST'],['5','CALC'],['11','CALC'],['6','CALC']],m:[['(x + 1/x)² = x² + 2 + 1/x², jadi x² + 1/x² = 9 − 2','ok'],['Kuadratkan tiap suku: x² + 1/x² = 3²','DIST'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari 27^(2/3) × 16^(−1/4) adalah ...',o:[['9/2','ok'],['9','RAD'],['−18','NEG'],['18','NFLP'],['243/2','RAD']],m:[['27^(2/3) = (∛27)² = 9 dan 16^(−1/4) = 1/⁴√16 = 1/2','ok'],['27^(2/3) = 27 × 2/3 = 18','RAD'],['27^(2/3) = 27² ÷ 3 = 243','RAD'],['16^(−1/4) = −⁴√16 = −2','NEG'],['16^(−1/4) = 16^(1/4) = 2','NFLP'],['Saya tidak yakin','unsure']]},
+{q:'Bentuk sederhana dari (a³b⁻²)² × (a⁻¹b)³ adalah ...',o:[['a³ / b','ok'],['a⁷b⁴','POWP'],['a⁵ / b','PRD'],['1 / (a¹⁸b¹²)','MULX'],['a³b','CALC']],m:[['(a³b⁻²)² = a⁶b⁻⁴ dan (a⁻¹b)³ = a⁻³b³, lalu dikalikan','ok'],['Pangkat pada pangkat dijumlahkan: (a³b⁻²)² = a⁵b⁰','POWP'],['(a⁻¹b)³ = a⁻¹b³, hanya b yang dipangkatkan','PRD'],['Basis sama dikalikan: pangkatnya dikalikan','MULX'],['Saya tidak yakin','unsure']]},
+{q:'Nilai x yang memenuhi 4^(x+1) = 8^(x−1) adalah ...',o:[['5','ok'],['Tidak ada x yang memenuhi','BASD'],['4','PRD'],['3','PRD'],['−5','CALC']],m:[['4 = 2² dan 8 = 2³, jadi 2^(2x+2) = 2^(3x−3) dan x = 5','ok'],['Samakan pangkatnya langsung: x + 1 = x − 1','BASD'],['4^(x+1) = 2^(2x+1), hanya x yang dikali 2','PRD'],['8^(x−1) = 2^(3x−1), hanya x yang dikali 3','PRD'],['Saya tidak yakin','unsure']]},
+{q:'Sebuah koloni bakteri berlipat tiga setiap jam. Jika awalnya terdapat 200 bakteri, banyak bakteri setelah 4 jam adalah ...',o:[['16.200','ok'],['81','MIS'],['2.400','MULX'],['48.600','CALC'],['800','CALC']],m:[['200 × 3⁴ = 200 × 81 = 16.200','ok'],['Berhenti setelah mendapat 3⁴ = 81','MIS'],['3 × 4 = 12, lalu 200 × 12','MULX'],['Saya tidak yakin','unsure']]}],
+B:[
+{q:'Bentuk sederhana dari ((10x²y⁻³z) / (30x⁻³y²z³))⁻¹ adalah ...',o:[['3y⁵z² / x⁵','ok'],['x⁵ / (3y⁵z²)','NFLP'],['3xy / z⁴','DIVX'],['y⁵z² / (3x⁵)','PRD'],['3y⁵z² / x³','CALC']],m:[['Sederhanakan isi kurung: (1/3)x⁵y⁻⁵z⁻², lalu balikkan pecahan karena pangkat −1','ok'],['Sederhanakan isi kurung saja, pangkat −1 di luar tidak dipakai','NFLP'],['Saat membagi, pangkat dijumlahkan: x² ÷ x⁻³ = x⁻¹','DIVX'],['Pangkat −1 hanya membalik variabel, koefisien tetap 1/3','PRD'],['Saya tidak yakin','unsure']]},
+{q:'Bentuk sederhana dari 1/6 × √(36√1296) adalah ...',o:[['6','ok'],['216','RAD'],['7','RAD'],['3','RAD'],['36','CALC']],m:[['√1296 = 36, sehingga √(36 × 36) = 36, lalu dikali 1/6 = 6','ok'],['Setelah √1296 = 36, hasil 36 × 36 = 1.296 dikali 1/6 tanpa akar luar','RAD'],['Akar dari hasil kali dianggap jumlah akar: √36 + √1296','RAD'],['Akar berarti dibagi 2','RAD'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari (2⁷ × 4²) / 8³ adalah ...',o:[['4','ok'],['8⁶','BASD'],['2¹⁹','MULX'],['2^(11/9)','DIVX'],['8','CALC']],m:[['Samakan basis 2: 2⁷ × 2⁴ = 2¹¹, 8³ = 2⁹, hasilnya 2²','ok'],['Basis 2, 4 dan 8 digabung: (2 × 4)^(7+2) = 8⁹','BASD'],['Basis sama, pangkat dikalikan: 2^(7 × 4)','MULX'],['Saat membagi, pangkat dibagi: 2^(11 ÷ 9)','DIVX'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari (3⁻²)⁻² ÷ 3⁶ adalah ...',o:[['1/9','ok'],['1/3¹⁰','POWP'],['−1/9','NEG'],['3^(2/3)','DIVX'],['1/3','CALC']],m:[['(3⁻²)⁻² = 3⁴, lalu 3⁴ ÷ 3⁶ = 3⁻²','ok'],['Pangkat pada pangkat dijumlahkan: (−2) + (−2) = −4','POWP'],['Hasil dibuat negatif karena ada pangkat negatif','NEG'],['Saat membagi, pangkat dibagi: 3^(4 ÷ 6)','DIVX'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari 3⁰ + 5⁰ × 2⁻¹ + (1/3)⁻² adalah ...',o:[['21/2','ok'],['9','ZERO'],['8','NEG'],['29/18','NFLP'],['11','CALC']],m:[['3⁰ = 1, 5⁰ = 1, 2⁻¹ = 1/2 dan (1/3)⁻² = 9','ok'],['Bilangan berpangkat 0 sama dengan 0','ZERO'],['Pangkat negatif membuat hasil negatif: 2⁻¹ = −2','NEG'],['(1/3)⁻² = (1/3)² = 1/9','NFLP'],['Saya tidak yakin','unsure']]},
+{q:'Jika x + 1/x = 4, maka x² + 1/x² = ...',o:[['14','ok'],['16','DIST'],['18','CALC'],['12','CALC'],['10','CALC']],m:[['(x + 1/x)² = x² + 2 + 1/x², jadi x² + 1/x² = 16 − 2','ok'],['Kuadratkan tiap suku: x² + 1/x² = 4²','DIST'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari 8^(2/3) × 81^(−1/4) adalah ...',o:[['4/3','ok'],['16/9','RAD'],['−12','NEG'],['12','NFLP'],['64/9','RAD']],m:[['8^(2/3) = (∛8)² = 4 dan 81^(−1/4) = 1/⁴√81 = 1/3','ok'],['8^(2/3) = 8 × 2/3 = 16/3','RAD'],['8^(2/3) = 8² ÷ 3 = 64/3','RAD'],['81^(−1/4) = −⁴√81 = −3','NEG'],['81^(−1/4) = 81^(1/4) = 3','NFLP'],['Saya tidak yakin','unsure']]},
+{q:'Bentuk sederhana dari (a²b⁻³)³ × (a⁻²b)² adalah ...',o:[['a² / b⁷','ok'],['a⁵b³','POWP'],['a⁴ / b⁷','PRD'],['1 / (a²⁴b¹⁸)','MULX'],['a²b⁷','CALC']],m:[['(a²b⁻³)³ = a⁶b⁻⁹ dan (a⁻²b)² = a⁻⁴b², lalu dikalikan','ok'],['Pangkat pada pangkat dijumlahkan: (a²b⁻³)³ = a⁵b⁰','POWP'],['(a⁻²b)² = a⁻²b², hanya a yang dipangkatkan','PRD'],['Basis sama dikalikan: pangkatnya dikalikan','MULX'],['Saya tidak yakin','unsure']]},
+{q:'Nilai x yang memenuhi 9^(x+1) = 27^(x−2) adalah ...',o:[['8','ok'],['Tidak ada x yang memenuhi','BASD'],['7','PRD'],['4','PRD'],['−8','CALC']],m:[['9 = 3² dan 27 = 3³, jadi 3^(2x+2) = 3^(3x−6) dan x = 8','ok'],['Samakan pangkatnya langsung: x + 1 = x − 2','BASD'],['9^(x+1) = 3^(2x+1), hanya x yang dikali 2','PRD'],['27^(x−2) = 3^(3x−2), hanya x yang dikali 3','PRD'],['Saya tidak yakin','unsure']]},
+{q:'Sebuah koloni bakteri berlipat empat setiap jam. Jika awalnya terdapat 50 bakteri, banyak bakteri setelah 3 jam adalah ...',o:[['3.200','ok'],['64','MIS'],['600','MULX'],['12.800','CALC'],['200','CALC']],m:[['50 × 4³ = 50 × 64 = 3.200','ok'],['Berhenti setelah mendapat 4³ = 64','MIS'],['4 × 3 = 12, lalu 50 × 12','MULX'],['Saya tidak yakin','unsure']]}]},
+PR:{
+MULX:[P('2³ × 2² = ?',['2⁶','2⁵'],1,'Basis sama: jumlahkan pangkatnya. 2³ adalah tiga buah 2 dan 2² adalah dua buah 2, jadi ada lima 2 yang dikalikan: 2⁵.'),P('x⁴ × x³ = ?',['x¹²','x⁷','x'],1,'Basis tetap, pangkat dijumlahkan: 4 + 3 = 7.')],
+DIVX:[P('2⁵ ÷ 2² = ?',['2³','2^(5/2)','2⁷'],0,'Basis sama: kurangkan pangkatnya, 5 − 2 = 3.'),P('x⁸ ÷ x⁴ = ?',['x²','x⁴','x¹²'],1,'Kurangkan pangkatnya: 8 − 4 = 4.')],
+POWP:[P('(2²)³ = ?',['2⁵','2⁶'],1,'(2²)³ berarti 2² × 2² × 2²: tiga kelompok yang masing-masing berisi dua 2, jadi enam 2. Kalikan pangkatnya.'),P('(x³)⁴ = ?',['x⁷','x¹²','x⁸¹'],1,'Pangkat dari pangkat: kalikan pangkatnya, 3 × 4 = 12.')],
+NEG:[P('10⁻¹ = ?',['−10','1/10','−1'],1,'Pangkat negatif berarti satu per pangkat positifnya. Hasilnya tidak menjadi negatif.'),P('2⁻² = ?',['−4','1/4','1/2'],1,'2⁻² = 1/2² = 1/4, bilangan positif yang kecil.')],
+NFLP:[P('(1/2)⁻³ = ?',['1/8','8','−8'],1,'Pangkat negatif membalik pecahan: (1/2)⁻³ = (2/1)³ = 8.'),P('Hilangkan pangkat negatif: a⁻²b³ = ?',['b³ / a²','a²b³','a² / b³'],0,'a⁻² pindah ke penyebut menjadi a², sehingga hasilnya b³ / a².')],
+ZERO:[P('5⁰ = ?',['0','1','5'],1,'5² ÷ 5² = 5⁰, dan bilangan dibagi dirinya sendiri hasilnya 1. Jadi bilangan tak nol berpangkat 0 sama dengan 1.'),P('(−3)⁰ = ?',['0','1','−3'],1,'Setiap bilangan tak nol berpangkat 0 sama dengan 1.')],
+DIST:[P('Mana yang sama dengan (x + 1)²?',['x² + 1','x² + 2x + 1'],1,'(x + 1)² berarti (x + 1)(x + 1). Jika tiap suku dikuadratkan, suku tengahnya hilang.'),P('(a + 2)² = ?',['a² + 4','a² + 4a + 4','a² + 2a + 4'],1,'Jabarkan: a × a + 2a + 2a + 4 = a² + 4a + 4.')],
+PRD:[P('(2x)² = ?',['2x²','4x²','4x'],1,'Pangkat berlaku untuk semua yang ada di dalam kurung: 2² × x² = 4x².'),P('(3a)³ = ?',['3a³','9a³','27a³'],2,'Pangkatkan tiga kedua bagiannya: 3³ = 27 dan a³, jadi 27a³.')],
+RAD:[P('√8 ditulis sebagai pangkat dari 2 adalah ...',['2²','2^(3/2)','2⁶'],1,'√8 = 8^(1/2) = (2³)^(1/2) = 2^(3/2). Akar berarti pangkat 1/2, bukan 2.'),P('8^(2/3) = ?',['16/3','4','64/3'],1,'8^(2/3) = (∛8)² = 2² = 4. Tarik akar pangkat tiga dulu, lalu kuadratkan.')],
+BASD:[P('2³ × 4² = ?',['8⁵','2⁷'],1,'Basisnya berbeda. Samakan dulu: 4² = (2²)² = 2⁴, jadi 2³ × 2⁴ = 2⁷. Bukan (2 × 4)^(3+2).'),P('Jika 4ˣ = 2^(x+3), maka x = ?',['Tidak ada','3'],1,'4ˣ = 2^(2x), jadi 2x = x + 3 dan x = 3. Basis harus disamakan lebih dulu.')],
+MIS:[P('Sebuah koloni bakteri berlipat dua setiap jam. Awalnya 10 bakteri. Berapa bakteri setelah 3 jam?',['8','80','60'],1,'Garis bawahi yang ditanyakan: jumlah bakteri, bukan faktor pengalinya. 10 × 2³ = 80.'),P('Nilai sebuah mobil menjadi separuhnya setiap tahun. Nilai awalnya Rp80.000.000. Berapa nilainya setelah 3 tahun?',['1/8','Rp10.000.000','Rp40.000.000'],1,'Yang ditanyakan adalah nilainya dalam rupiah, bukan faktor 1/8. 80.000.000 × (1/2)³ = 10.000.000.')],
+CALC:[P('2⁴ = ?',['8','16','6'],1,'Idemu sudah benar. Pelan-pelan saja: 2 × 2 × 2 × 2 = 16, bukan 2 × 4.'),P('3³ = ?',['9','27','6'],1,'3 × 3 × 3 = 27. Periksa dengan memperkirakan: hasilnya harus lebih besar dari 3² = 9.')]}};
+BANKS.log={name:'Logaritma',
+L:{ok:'Memahami konsepnya',LRUL:'Memakai aturan log yang salah (menukar jumlah, selisih, perkalian dan pembagian)',LSUM:'Menjumlahkan atau mengurangkan bilangan di dalam log',LPOW:'Memangkatkan lognya, bukan memindahkan pangkat ke depan',LONE:'Tertukar antara log 1 (yaitu 0) dan log basis (yaitu 1)',LBAS:'Mengabaikan perubahan basis (menganggap log berbasis berbeda sama)',LBPW:'Pangkat pada basis dikalikan, padahal harus membagi',LDIV:'Menganggap log sebagai pembagian, bukan pangkat',LINV:'Tidak membalik saat mengubah basis (ᵃlog b = 1 / ᵇlog a)',LDOM:'Lupa memeriksa syarat numerus harus positif',LROOT:'Salah mengubah akar menjadi pangkat',LNEG:'Mengira log bilangan antara 0 dan 1 tidak boleh negatif',MIS:'Menjawab pertanyaan yang berbeda dari yang ditanyakan',CALC:'Salah hitung (konsepnya benar)',GUESS:'Jawaban benar, tetapi tidak yakin caranya'},
+TYPE:{LRUL:'Prosedural',LSUM:'Konseptual',LPOW:'Prosedural',LONE:'Konseptual',LBAS:'Konseptual',LBPW:'Prosedural',LDIV:'Konseptual',LINV:'Konseptual',LDOM:'Konseptual',LROOT:'Prosedural',LNEG:'Konseptual',MIS:'Interpretasi',CALC:'Perhitungan'},
+CONC:['LRUL','LSUM','LPOW','LONE','LBAS','LBPW','LDIV','LINV','LDOM','LROOT','LNEG'],
+SETS:{A:[
+{q:'Nilai dari ²log 12 + ²log 8 − ²log 3 adalah ...',o:[['5','ok'],['²log 17','LSUM'],['²log 288','LRUL'],['4','CALC'],['6','CALC']],m:[['Gabungkan: ²log (12 × 8 ÷ 3) = ²log 32 = 5','ok'],['Hitung di dalam log: 12 + 8 − 3 = 17','LSUM'],['Jumlah dikalikan, selisih juga dikalikan: 12 × 8 × 3','LRUL'],['Saya tidak yakin','unsure']]},
+{q:'Jika ³log 2 = p, maka ³log 24 = ...',o:[['3p + 1','ok'],['p³ + 1','LPOW'],['3p','LONE'],['4p','CALC'],['3p − 1','CALC']],m:[['24 = 8 × 3, sehingga ³log 8 = 3 · ³log 2 dan ³log 3 = 1','ok'],['³log 8 = (³log 2)³ = p³','LPOW'],['³log 3 = 0, sehingga hanya tersisa ³log 8','LONE'],['Saya tidak yakin','unsure']]},
+{q:'Jika ²log 3 = a dan ³log 5 = b, maka ²log 150 = ...',o:[['1 + a + 2ab','ok'],['1 + a + 2b','LBAS'],['1 + a + b²','LPOW'],['1 + a + ab','CALC'],['1 + 2ab','CALC']],m:[['150 = 2 × 3 × 5². ²log 5 = ²log 3 × ³log 5 = ab, sehingga ²log 5² = 2ab','ok'],['²log 5 sama dengan b','LBAS'],['²log 5² = (²log 5)²','LPOW'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari ⁴log 32 adalah ...',o:[['5/2','ok'],['10','LBPW'],['8','LDIV'],['5','LBAS'],['3','CALC']],m:[['⁴log 32 = ²²log 2⁵ = 5/2','ok'],['4 = 2², jadi basis 2 dikalikan 2: 2 × 5','LBPW'],['Bagi 32 dengan 4','LDIV'],['Basis 4 diabaikan: ²log 32 = 5','LBAS'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari ²log 9 · ³log 8 adalah ...',o:[['6','ok'],['1','LINV'],['72','LRUL'],['5','CALC'],['12','CALC']],m:[['²log 9 = 2 · ²log 3 dan ³log 8 = 3 · ³log 2. Karena ²log 3 × ³log 2 = 1, hasilnya 6','ok'],['ᵃlog b × ᵇlog a = 1, jadi hasilnya 1','LINV'],['Kalikan bilangan di dalam log: 9 × 8','LRUL'],['Saya tidak yakin','unsure']]},
+{q:'Nilai x yang memenuhi ²log (x + 2) + ²log (x − 2) = 5 adalah ...',o:[['6','ok'],['−6 atau 6','LDOM'],['16','LSUM'],['4','CALC'],['8','CALC']],m:[['(x + 2)(x − 2) = 32, jadi x² = 36 dan x = 6 (x = −6 ditolak)','ok'],['Jumlahkan bilangan di dalam log: 2x = 32','LSUM'],['x² = 36, jadi x = 6 atau x = −6 dan keduanya diterima','LDOM'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari ³log √27 adalah ...',o:[['3/2','ok'],['6','LROOT'],['3','LROOT'],['9','LDIV'],['1/2','CALC']],m:[['√27 = 27^(1/2), jadi ³log √27 = (1/2) · 3','ok'],['Akar berarti pangkat 2, jadi 2 · 3','LROOT'],['Bagi 27 dengan 3','LDIV'],['Saya tidak yakin','unsure']]},
+{q:'Jika ²log 5 = p, maka ⁵log 8 = ...',o:[['3/p','ok'],['3p','LINV'],['1/p³','LPOW'],['p/3','CALC'],['8/p','CALC']],m:[['⁵log 8 = 3 · ⁵log 2 dan ⁵log 2 = 1 / ²log 5 = 1/p','ok'],['⁵log 2 sama dengan ²log 5, yaitu p','LINV'],['⁵log 8 = (⁵log 2)³','LPOW'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari ²log 8 + ³log (1/9) − ⁵log 1 adalah ...',o:[['1','ok'],['5','LNEG'],['0','LONE'],['7','CALC'],['−1','CALC']],m:[['3 + (−2) − 0 = 1','ok'],['Log tidak bisa negatif, jadi ³log (1/9) = 2','LNEG'],['⁵log 1 = 1','LONE'],['Saya tidak yakin','unsure']]},
+{q:'Jumlah bakteri setelah t jam adalah N = 500 · 2ᵗ. Waktu (dalam jam) agar jumlah bakteri menjadi 4.000 adalah ...',o:[['3','ok'],['8','MIS'],['4','LDIV'],['2','CALC'],['6','CALC']],m:[['2ᵗ = 4.000 ÷ 500 = 8, jadi t = 3','ok'],['Berhenti setelah mendapat 2ᵗ = 8','MIS'],['Bagi 8 dengan 2','LDIV'],['Saya tidak yakin','unsure']]}],
+B:[
+{q:'Nilai dari ²log 20 + ²log 6 − ²log 15 adalah ...',o:[['3','ok'],['²log 11','LSUM'],['²log 1.800','LRUL'],['2','CALC'],['4','CALC']],m:[['Gabungkan: ²log (20 × 6 ÷ 15) = ²log 8 = 3','ok'],['Hitung di dalam log: 20 + 6 − 15 = 11','LSUM'],['Jumlah dikalikan, selisih juga dikalikan: 20 × 6 × 15','LRUL'],['Saya tidak yakin','unsure']]},
+{q:'Jika ⁵log 2 = p, maka ⁵log 40 = ...',o:[['3p + 1','ok'],['p³ + 1','LPOW'],['3p','LONE'],['4p','CALC'],['3p − 1','CALC']],m:[['40 = 8 × 5, sehingga ⁵log 8 = 3 · ⁵log 2 dan ⁵log 5 = 1','ok'],['⁵log 8 = (⁵log 2)³ = p³','LPOW'],['⁵log 5 = 0, sehingga hanya tersisa ⁵log 8','LONE'],['Saya tidak yakin','unsure']]},
+{q:'Jika ³log 2 = a dan ²log 7 = b, maka ³log 56 = ...',o:[['3a + ab','ok'],['3a + b','LBAS'],['a³ + ab','LPOW'],['3a + b/a','LINV'],['2a + ab','CALC']],m:[['56 = 8 × 7. ³log 8 = 3a dan ³log 7 = ³log 2 × ²log 7 = ab','ok'],['³log 7 sama dengan ²log 7, yaitu b','LBAS'],['³log 8 = (³log 2)³ = a³','LPOW'],['³log 7 = ²log 7 ÷ ³log 2 = b/a','LINV'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari ⁸log 16 adalah ...',o:[['4/3','ok'],['12','LBPW'],['2','LDIV'],['4','LBAS'],['3','CALC']],m:[['⁸log 16 = ²³log 2⁴ = 4/3','ok'],['8 = 2³, jadi basis 2 dikalikan 3: 3 × 4','LBPW'],['Bagi 16 dengan 8','LDIV'],['Basis 8 diabaikan: ²log 16 = 4','LBAS'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari ²log 27 · ³log 32 adalah ...',o:[['15','ok'],['1','LINV'],['864','LRUL'],['8','CALC'],['30','CALC']],m:[['²log 27 = 3 · ²log 3 dan ³log 32 = 5 · ³log 2. Karena ²log 3 × ³log 2 = 1, hasilnya 15','ok'],['ᵃlog b × ᵇlog a = 1, jadi hasilnya 1','LINV'],['Kalikan bilangan di dalam log: 27 × 32','LRUL'],['Saya tidak yakin','unsure']]},
+{q:'Nilai x yang memenuhi ²log (x + 3) + ²log (x − 3) = 4 adalah ...',o:[['5','ok'],['−5 atau 5','LDOM'],['8','LSUM'],['4','CALC'],['7','CALC']],m:[['(x + 3)(x − 3) = 16, jadi x² = 25 dan x = 5 (x = −5 ditolak)','ok'],['Jumlahkan bilangan di dalam log: 2x = 16','LSUM'],['x² = 25, jadi x = 5 atau x = −5 dan keduanya diterima','LDOM'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari ³log √81 adalah ...',o:[['2','ok'],['8','LROOT'],['4','LROOT'],['27','LDIV'],['1/2','CALC']],m:[['√81 = 81^(1/2), jadi ³log √81 = (1/2) · 4','ok'],['Akar berarti pangkat 2, jadi 2 · 4','LROOT'],['Bagi 81 dengan 3','LDIV'],['Saya tidak yakin','unsure']]},
+{q:'Jika ²log 3 = p, maka ³log 16 = ...',o:[['4/p','ok'],['4p','LINV'],['1/p⁴','LPOW'],['p/4','CALC'],['16/p','CALC']],m:[['³log 16 = 4 · ³log 2 dan ³log 2 = 1 / ²log 3 = 1/p','ok'],['³log 2 sama dengan ²log 3, yaitu p','LINV'],['³log 16 = (³log 2)⁴','LPOW'],['Saya tidak yakin','unsure']]},
+{q:'Nilai dari ²log 16 + ³log (1/27) − ⁷log 1 adalah ...',o:[['1','ok'],['7','LNEG'],['0','LONE'],['8','CALC'],['−1','CALC']],m:[['4 + (−3) − 0 = 1','ok'],['Log tidak bisa negatif, jadi ³log (1/27) = 3','LNEG'],['⁷log 1 = 1','LONE'],['Saya tidak yakin','unsure']]},
+{q:'Jumlah bakteri setelah t jam adalah N = 300 · 3ᵗ. Waktu (dalam jam) agar jumlah bakteri menjadi 8.100 adalah ...',o:[['3','ok'],['27','MIS'],['9','LDIV'],['2','CALC'],['4','CALC']],m:[['3ᵗ = 8.100 ÷ 300 = 27, jadi t = 3','ok'],['Berhenti setelah mendapat 3ᵗ = 27','MIS'],['Bagi 27 dengan 3','LDIV'],['Saya tidak yakin','unsure']]}]},
+PR:{
+LRUL:[P('²log 4 + ²log 8 = ?',['²log 12','5'],1,'Menjumlahkan log berarti mengalikan bilangan di dalamnya: ²log (4 × 8) = ²log 32 = 5.'),P('²log 40 − ²log 5 = ?',['²log 35','3','²log 200'],1,'Mengurangkan log berarti membagi bilangan di dalamnya: ²log (40 ÷ 5) = ²log 8 = 3.')],
+LSUM:[P('³log 9 + ³log 3 = ?',['³log 12','3'],1,'Jumlah log adalah log hasil kali: ³log (9 × 3) = ³log 27 = 3. Menambah 9 + 3 di dalam log adalah keliru.'),P('⁵log 50 − ⁵log 2 = ?',['⁵log 48','2','48'],1,'Selisih log adalah log hasil bagi: ⁵log (50 ÷ 2) = ⁵log 25 = 2.')],
+LPOW:[P('²log 8² = ?',['9','6'],1,'Pangkat pindah ke depan sebagai pengali: ²log 8² = 2 · ²log 8 = 2 · 3 = 6. Bukan (²log 8)².'),P('³log 9⁴ = ?',['16','8','2'],1,'Pangkat 4 pindah ke depan: 4 · ³log 9 = 4 · 2 = 8.')],
+LONE:[P('⁷log 1 + ⁷log 7 = ?',['0','1','2'],1,'⁷log 1 = 0 karena 7⁰ = 1, dan ⁷log 7 = 1 karena 7¹ = 7. Jumlahnya 1.'),P('²log 1 − ²log 2 = ?',['0','−1','1'],1,'²log 1 = 0 dan ²log 2 = 1, jadi 0 − 1 = −1.')],
+LBAS:[P('Jika ²log 5 = p, maka ⁴log 5 = ?',['p','p/2','2p'],1,'⁴log 5 = ²²log 5 = (1/2) · ²log 5 = p/2. Basis 4 tidak sama dengan basis 2.'),P('Jika ³log 2 = a dan ²log 7 = b, maka ³log 7 = ?',['b','ab','a/b'],1,'³log 7 = ³log 2 × ²log 7 = ab. Basis harus diubah, tidak boleh dianggap sama.')],
+LBPW:[P('⁹log 3 = ?',['2','1/2','3'],1,'9 = 3², jadi ⁹log 3 = ³²log 3 = 1/2. Pangkat pada basis menjadi pembagi.'),P('⁸log 4 = ?',['6','2/3','3/2'],1,'⁸log 4 = ²³log 2² = 2/3. Pangkat basis (3) membagi, pangkat numerus (2) mengalikan.')],
+LDIV:[P('²log 16 bertanya: 2 dipangkatkan berapa menjadi 16?',['8','4','14'],1,'2 × 2 × 2 × 2 = 16, jadi pangkatnya 4. Logaritma adalah eksponen, bukan pembagian.'),P('³log 81 = ?',['27','4','78'],1,'3⁴ = 81, jadi ³log 81 = 4. Log adalah pangkat, bukan pembagian.')],
+LINV:[P('Jika ²log 3 = a, maka ³log 2 = ?',['a','1/a','2a'],1,'ᵃlog b = 1 / ᵇlog a, jadi ³log 2 = 1 / ²log 3 = 1/a.'),P('²log 3 × ³log 2 = ?',['6','1','5'],1,'ᵃlog b × ᵇlog a = 1, jadi ²log 3 × ³log 2 = 1.')],
+LDOM:[P('Pada ²log (x − 4), nilai x yang diperbolehkan adalah ...',['x > 4','x < 4','x > −4'],0,'Numerus harus positif: x − 4 > 0, jadi x > 4.'),P('²log (x − 1) + ²log (x + 1) = 3 menghasilkan x² = 9. Mana yang benar?',['x = 3 atau x = −3','x = 3 saja'],1,'x = −3 membuat x − 1 = −4 negatif, jadi ditolak. Hanya x = 3 yang memenuhi.')],
+LROOT:[P('√8 ditulis sebagai pangkat dari 2 adalah ...',['2²','2^(3/2)','2⁶'],1,'√8 = 8^(1/2) = (2³)^(1/2) = 2^(3/2). Akar berarti pangkat 1/2, bukan 2.'),P('³log √9 = ?',['4','1','2'],1,'√9 = 9^(1/2), jadi ³log √9 = (1/2) · ³log 9 = (1/2) · 2 = 1.')],
+LNEG:[P('²log (1/4) = ?',['2','−2','1/2'],1,'2⁻² = 1/4, jadi ²log (1/4) = −2. Log bilangan antara 0 dan 1 bernilai negatif.'),P('¹⁰log 0,1 + ¹⁰log 100 = ?',['3','1','−3'],1,'¹⁰log 0,1 = −1 dan ¹⁰log 100 = 2, jadi −1 + 2 = 1.')],
+MIS:[P('Jumlah bakteri N = 100 · 2ᵗ (t dalam jam). Setelah berapa JAM jumlahnya 1.600?',['16','4','8'],1,'Garis bawahi yang ditanyakan: jam (t). 1.600 ÷ 100 = 16 = 2ᵗ, jadi t = 4.'),P('Nilai uang M = 2 · 3ᵗ (t dalam tahun). Setelah berapa TAHUN nilainya 54?',['27','3','9'],1,'54 = 2 · 3ᵗ berarti 3ᵗ = 27, jadi t = 3. Yang ditanyakan adalah t, bukan 27.')],
+CALC:[P('²log 8 + ²log 4 = ?',['4','5','6'],1,'Idemu sudah benar: 3 + 2 = 5. Periksa kembali tiap langkah.'),P('³log 27 − ³log 3 = ?',['3','2','1'],1,'³log 27 = 3 dan ³log 3 = 1, jadi 3 − 1 = 2.')]}};
+function useBank(id){if(!BANKS[id])id='exp';S.bank=id;({L,TYPE,CONC,SETS,PR}=BANKS[id]);}
+function regBank(o){if(!o||!o.name||!o.L||!o.PR||!o.SETS||!o.SETS.A||!o.SETS.B||!o.SETS.A.length)throw 0;const id='c_'+o.name.toLowerCase().replace(/\W+/g,'');BANKS[id]={name:o.name,L:{ok:'Memahami konsepnya',GUESS:'Jawaban benar, tetapi tidak yakin caranya',MIS:'Menjawab pertanyaan yang berbeda dari yang ditanyakan',CALC:'Salah hitung (konsepnya benar)',...o.L},TYPE:o.TYPE||{},CONC:o.CONC||[],SETS:o.SETS,PR:o.PR};return id;}
+function loadBanks(){try{const c=JSON.parse(localStorage.getItem('minded_banks')||'{}');Object.values(c).forEach(o=>{try{regBank(o)}catch(e){}})}catch(e){}}
+function importBank(t){try{const o=JSON.parse(t),id=regBank(o);try{const c=JSON.parse(localStorage.getItem('minded_banks')||'{}');c[id]=o;localStorage.setItem('minded_banks',JSON.stringify(c))}catch(e){}S.err='';useBank(id);Object.assign(S,{stage:'home',rec:null})}catch(e){S.err='Gagal mengimpor. Pastikan teks berupa JSON valid dengan name, L, PR dan SETS (A dan B).'}}
+function bankbar(a){return Object.keys(BANKS).map(k=>`<button class="${S.bank===k?'go':'ghost'}" data-act="${a}" data-id="${k}">${BANKS[k].name}</button>`).join('')}
+function classify(a,m){
+ if(a==="ok") return m==="unsure"?"GUESS":(CONC.includes(m)?m:"ok");
+ if(a==="MIS") return "MIS";
+ if(m==="ok") return "CALC";
+ if(a==="CALC") return CONC.includes(m)?m:"CALC";
+ return a;}
+function tally(a){const c={};a.forEach(x=>{if(x.tag!=="ok"&&x.tag!=="GUESS")c[x.tag]=(c[x.tag]||0)+1});return Object.keys(c).sort((x,y)=>c[y]-c[x]);}
+function student(){
+ const r=S.rec,n=SETS.A.length;
+ if(S.stage==="home") return `<div class="card"><h2>Cek awal matematika</h2><p><b>Topik</b></p>${bankbar('bank')}<p>Jawab ${SETS.A.length} soal singkat. Untuk setiap soal, beri tahu juga bagaimana kamu mendapatkan jawabannya. Ini tidak dinilai. Tujuannya membantu kami memilih latihan yang tepat untukmu.</p><label for="nm"><b>Namamu</b></label><br><input id="nm" type="text" autocomplete="off" placeholder="Nama depan"><br><button class="go" data-act="start">Mulai pre-test</button></div>${tools()}`;
+ if(S.stage==="test"){const q=SETS[S.set][S.i];
+  return `<div class="card"><div class="muted">${S.set==="A"?"Pre-test":"Post-test"}: soal ${S.i+1} dari ${n}</div><div class="bar"><i style="width:${S.i/n*100}%"></i></div><h2>${q.q}</h2><div class="opts">${S.ord.o.map(k=>`<button class="opt ${S.a===k?"sel":""}" data-act="a" data-k="${k}">${q.o[k][0]}</button>`).join("")}</div><h3>Bagaimana kamu mengerjakannya?</h3><div class="opts">${S.ord.m.map(k=>`<button class="opt ${S.m===k?"sel":""}" data-act="m" data-k="${k}">${q.m[k][0]}</button>`).join("")}</div><button class="go" data-act="next" ${S.a==null||S.m==null?"disabled":""}>${S.i+1<n?"Soal berikutnya":"Selesai"}</button></div>`;}
+ if(S.stage==="report"){const w=r.pre.filter(x=>x.tag!=="ok");const t=tally(r.pre);
+  return `<div class="card"><h2>Hasilmu: ${sc(r.pre)} dari ${n} benar</h2>${w.length?`<p>Dua siswa bisa salah pada soal yang sama karena alasan berbeda. Berikut dugaan kami untuk tiap soal:</p>${w.map(x=>`<div class="row"><div><b>${SETS.A[x.q].q}</b><br><span class="muted">Jenis kesulitan: ${TYPE[x.tag]||"Periksa"}</span></div><span class="chip">${L[x.tag]}</span></div>`).join("")}<h3>Latihan yang disarankan</h3><p>${t.length?t.map(k=>`<span class="chip">${L[k]}</span> `).join(""):"Hanya pengecekan cara kamu mengerjakan."}</p><button class="go" data-act="prac">Mulai ${S.pq.length} latihan terarah</button>`:`<p><span class="chip ok">Bagus</span> Tidak ada miskonsepsi ditemukan. Kamu bisa langsung ke post-test.</p><button class="go" data-act="post">Mulai post-test</button>`}</div>`;}
+ if(S.stage==="prac"){const p=S.pq[S.pi];
+  return `<div class="card"><div class="muted">Latihan ${S.pi+1} dari ${S.pq.length}. Fokus: ${L[p.t]}</div><div class="bar"><i style="width:${S.pi/S.pq.length*100}%"></i></div><h2>${p.q}</h2><div class="opts">${S.pord.map(k=>`<button class="opt ${S.pa!=null?(k===p.a?"good":(k===S.pa?"badc":"")):""}" data-act="pa" data-k="${k}" ${S.pa!=null?"disabled":""}>${p.o[k]}</button>`).join("")}</div>${S.pa!=null?`<p><b>${S.pa===p.a?"Benar.":"Belum tepat."}</b> ${p.why}</p><button class="go" data-act="pnext">${S.pi+1<S.pq.length?"Latihan berikutnya":"Selesai latihan"}</button>`:""}</div>`;}
+ if(S.stage==="rate") return `<div class="card"><h2>Satu pertanyaan singkat</h2><p>Seberapa cocok latihan tadi dengan hal yang kamu anggap sulit? (1 = tidak cocok, 5 = sangat cocok)</p><div class="stars">${[1,2,3,4,5].map(k=>`<button data-act="rate" data-k="${k}">${k}</button>`).join("")}</div></div>`;
+ if(S.stage==="final"){const g=sc(r.post)-sc(r.pre),t=tally(r.post);
+  return `<div class="card"><h2>${r.name}, ini perkembanganmu</h2><div class="kpis"><div class="kpi"><b>${sc(r.pre)}/${n}</b><small>Pre-test</small></div><div class="kpi"><b>${sc(r.post)}/${n}</b><small>Post-test</small></div><div class="kpi"><b>${g>0?"+":""}${g}</b><small>Perubahan</small></div></div>${t.length?`<p>Masih perlu dilatih: ${t.map(k=>`<span class="chip">${L[k]}</span> `).join("")}</p>`:`<p><span class="chip ok">Tidak ada miskonsepsi terdeteksi di post-test.</span></p>`}<h3>Kirim hasilmu ke gurumu</h3><p class="muted">Salin kode ini dan kirim ke gurumu. Guru akan menempelkannya di Dasbor Guru.</p><textarea readonly onclick="this.select()">${code(r)}</textarea><button class="go" data-act="reset">Siswa berikutnya</button></div>`;}
+ return"";}
+
+let DB=[];try{DB=JSON.parse(localStorage.getItem("minded_v1")||"[]").filter(r=>r.bank==='exp'||r.bank==='log'||(r.bank||'').startsWith('c_'))}catch(e){}
+const save=()=>{try{localStorage.setItem("minded_v1",JSON.stringify(DB))}catch(e){}};
+const $=s=>document.querySelector(s);
+const sc=a=>a.filter(x=>x.tag==="ok"||x.tag==="GUESS").length;
+let S={bank:"exp",err:"",stage:"home",set:"A",i:0,a:null,m:null,t0:0,rec:null,pq:[],pi:0,pa:null,ord:null,pord:null,open:false,bj:false,sure:0};
+const sh=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function neword(){const q=SETS[S.set][S.i],ms=sh(q.m.length);S.ord={o:sh(q.o.length),m:ms.filter(k=>q.m[k][1]!=="unsure").concat(ms.filter(k=>q.m[k][1]==="unsure"))}}
+function pshuf(){S.pord=sh(S.pq[S.pi].o.length)}
+function code(r){return "MINDEDU1:"+btoa(unescape(encodeURIComponent(JSON.stringify({id:r.id,name:r.name,bank:r.bank,pre:r.pre,post:r.post,prac:r.prac,rate:r.rate}))))}
+function tools(){return `<details class="card" ${S.open?"open":""}><summary><b>Untuk guru</b></summary><h3>Hasil siswa di perangkat ini (${DB.filter(r=>r.pre.length).length})</h3><p class="muted">Salin kode di bawah dan tempel di Dasbor Guru. Satu kode per siswa.</p><textarea readonly onclick="this.select()">${DB.filter(r=>r.pre.length).map(code).join("\n")}</textarea><button class="ghost" data-act="clear">Hapus hasil di perangkat ini</button><h3>Bank soal</h3><p class="muted">Tambahkan topik sendiri dengan menempel bank soal dalam format JSON. Bank yang sama perlu ditempel juga di Dasbor Guru.</p><button class="ghost" data-act="exp">${S.bj?"Sembunyikan":"Tampilkan"} JSON bank</button>${S.bj?`<textarea readonly onclick="this.select()">${JSON.stringify({name:BANKS[S.bank].name,L,TYPE,CONC,SETS,PR},null,1)}</textarea>`:""}<textarea id="bj" placeholder="Tempel bank soal di sini"></textarea><button class="ghost" data-act="imp">Impor bank</button>${S.err?`<p style="color:var(--bad)">${S.err}</p>`:""}</details>`}
+function render(){$("#v").innerHTML=student()}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-act]");if(!b)return;const act=b.dataset.act,k=+b.dataset.k;
+ if(act==="start"){const nm=($("#nm").value||"").trim()||"Siswa";S.rec={id:Date.now(),name:nm,bank:S.bank,pre:[],post:[],prac:{n:0,d:0},rate:null,rev:{}};DB.push(S.rec);save();Object.assign(S,{stage:"test",set:"A",i:0,a:null,m:null,t0:Date.now()});neword()}
+ else if(act==="a")S.a=k;else if(act==="m")S.m=k;
+ else if(act==="next"){const q=SETS[S.set][S.i],a=q.o[S.a][1],m=q.m[S.m][1],ph=S.set==="A"?"pre":"post";
+  S.rec[ph].push({q:S.i,a,m,ms:Date.now()-S.t0,tag:classify(a,m)});S.a=null;S.m=null;S.t0=Date.now();
+  if(S.i+1<SETS[S.set].length){S.i++;neword()}else{if(ph==="pre"){S.pq=tally(S.rec.pre).flatMap(t=>(PR[t]||[]).map(x=>({...x,t})));S.rec.prac.n=S.pq.length;S.stage="report"}else S.stage="final"}save()}
+ else if(act==="prac"){S.pi=0;S.pa=null;S.stage="prac";pshuf()}
+ else if(act==="pa"){S.pa=k;S.rec.prac.d++;save()}
+ else if(act==="pnext"){S.pa=null;if(S.pi+1<S.pq.length){S.pi++;pshuf()}else S.stage="rate"}
+ else if(act==="rate"){S.rec.rate=k;save();Object.assign(S,{stage:"test",set:"B",i:0,a:null,m:null,t0:Date.now()});neword()}
+ else if(act==="post"){Object.assign(S,{stage:"test",set:"B",i:0,a:null,m:null,t0:Date.now()});neword()}
+ else if(act==="reset")Object.assign(S,{stage:"home",rec:null});
+ else if(act==="bank"){useBank(b.dataset.id);Object.assign(S,{stage:"home",rec:null})}
+ else if(act==="exp"){S.bj=!S.bj;S.open=true}
+ else if(act==="imp"){importBank($("#bj").value);S.open=true}
+ else if(act==="clear"){if(!S.sure){S.sure=1;b.textContent="Klik lagi untuk konfirmasi";return}S.sure=0;DB=[];save();S.open=true}
+ render();});
+loadBanks();useBank(S.bank);render();
+</script></body></html>
